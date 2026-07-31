@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Girlfriend Day! 💕</title>
+  <style>
+    /* Reset & Font */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+    }
+
+    /* Background Dinamis & Aesthetic */
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #a8e6cf, #ffaaa5, #ffd3b6, #ff8b94);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Shapes Background Utama */
+    .bg-shapes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .shape {
+      position: absolute;
+      list-style: none;
+      display: block;
+      opacity: 0.6;
+      animation: floatUp 12s linear infinite;
+    }
+
+    .shape:nth-child(1) { left: 10%; width: 45px; height: 45px; background: #ff8b94; border-radius: 50%; animation-delay: 0s; }
+    .shape:nth-child(2) { left: 25%; width: 25px; height: 25px; background: #88d8b0; border-radius: 50%; animation-delay: 2s; animation-duration: 8s; }
+    .shape:nth-child(3) { left: 70%; width: 55px; height: 55px; background: #ffaaa5; border-radius: 50%; animation-delay: 4s; }
+    .shape:nth-child(4) { left: 85%; width: 35px; height: 35px; background: #a8e6cf; border-radius: 50%; animation-delay: 1s; animation-duration: 10s; }
+    .shape:nth-child(5) { left: 50%; width: 30px; height: 30px; background: #ff8b94; border-radius: 50%; animation-delay: 3s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0.7; }
+      100% { transform: translateY(-15vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    /* Container Split Card Utama */
+    .login-wrapper {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      max-width: 850px;
+      min-height: 480px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border: 4px solid #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 25px 50px rgba(255, 139, 148, 0.25);
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .login-wrapper:hover {
+      box-shadow: 0 30px 60px rgba(255, 139, 148, 0.35);
+      transform: translateY(-3px);
+    }
+
+    /* --- Kolom Kiri: Area Animasi Love & Foto --- */
+    .image-section {
+      flex: 1;
+      position: relative;
+      background: linear-gradient(135deg, #4a2828, #2b1719);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Animasi Partikel Hati Melayang di Sisi Kiri */
+    .heart-particle {
+      position: absolute;
+      color: rgba(255, 154, 162, 0.65);
+      font-size: 1.5rem;
+      pointer-events: none;
+      animation: floatHearts 6s infinite ease-in-out;
+      filter: drop-shadow(0 0 8px rgba(255, 119, 169, 0.8));
+    }
+
+    @keyframes floatHearts {
+      0% {
+        transform: translateY(110%) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+      30% {
+        opacity: 0.9;
+      }
+      80% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-20%) scale(1.4) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Overlay Badge */
+    .image-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ff6b81;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      z-index: 5;
+    }
+
+    /* Frame Foto Titik di Tengah Animasi Love */
+    .photo-frame {
+      position: relative;
+      z-index: 4;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      padding: 7px;
+      background: linear-gradient(45deg, #ff77a9, #a8e6cf, #ffffff);
+      box-shadow: 0 0 25px rgba(255, 119, 169, 0.6),
+                  0 0 50px rgba(255, 255, 255, 0.3);
+      animation: pulseFrame 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseFrame {
+      0% { transform: scale(0.98); box-shadow: 0 0 20px rgba(255, 119, 169, 0.5); }
+      100% { transform: scale(1.04); box-shadow: 0 0 35px rgba(255, 119, 169, 0.9); }
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      display: block;
+    }
+
+    /* --- Kolom Kanan: Form Login --- */
+    .form-section {
+      flex: 1;
+      padding: 45px 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .avatar-icon {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #ff6b81;
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    .title span {
+      display: block;
+      color: #2ed573;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #2ed573;
+      margin-bottom: 6px;
+      margin-left: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 13px 18px;
+      border: 2px solid #a8e6cf;
+      border-radius: 18px;
+      outline: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #444;
+      background: #fbfbfb;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus {
+      border-color: #ff8b94;
+      box-shadow: 0 0 12px rgba(255, 139, 148, 0.4);
+      background: #fff;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(45deg, #ff8b94, #2ed573);
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(46, 213, 115, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px rgba(255, 139, 148, 0.4);
+      background: linear-gradient(45deg, #2ed573, #ff8b94);
+    }
+
+    .btn-login:active {
+      transform: translateY(1deg);
+    }
+
+    .sweet-message {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #ff6b81;
+      font-weight: bold;
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive untuk Layar HP */
+    @media (max-width: 768px) {
+      .login-wrapper {
+        flex-direction: column;
+        max-width: 400px;
+      }
+
+      .image-section {
+        height: 240px;
+      }
+
+      .photo-frame {
+        width: 130px;
+        height: 130px;
+      }
+
+      .form-section {
+        padding: 30px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animasi Background Outer -->
+  <ul class="bg-shapes">
+    <li class="shape"></li>
+    <li class="shape"></li>
+    <li class="shape"></li>
+    <li class="shape"></li>
+    <li class="shape"></li>
+  </ul>
+
+  <!-- Main Split Card Container -->
+  <div class="login-wrapper">
+    
+    <!-- Kolom Kiri: Animasi Partikel Love + Frame Foto Titik -->
+    <div class="image-section" id="animatedLoveContainer">
+      <div class="image-badge">Special Edition 💕</div>
+      
+      <!-- TEMPAT FOTO TITIK -->
+      <div class="photo-frame">
+        <img src="titik1.png" alt="Foto Titik Kusmawati">
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Form Login -->
+    <div class="form-section">
+      <div class="avatar-icon">💖</div>
+      <h2 class="title">
+        SELAMAT DATANG SAYANG!
+        <span>ayo login disini.</span>
+      </h2>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Masukkan username" required autocomplete="off">
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <!-- Mengubah type="text" menjadi type="password" -->
+          <input type="password" id="password" placeholder="Masukkan password" required>
+        </div>
+
+        <button type="submit" class="btn-login">Masuk ✨</button>
+      </form>
+
+      <div id="sweetMessage" class="sweet-message"></div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript Interaktif -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginForm = document.getElementById("loginForm");
+      const sweetMessage = document.getElementById("sweetMessage");
+
+      // Generasi Otomatis Animasi Partikel Love yang Bergerak Halus
+      const loveContainer = document.getElementById("animatedLoveContainer");
+      const heartIcons = ['💖', '💕', '💗', '💓', '🌸'];
+
+      function createHeartParticle() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart-particle");
+        heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+        
+        // Randomize posisi horizontal, ukuran, dan durasi animasi
+        const leftPos = Math.random() * 90;
+        const size = Math.random() * 1.5 + 1; // 1rem - 2.5rem
+        const duration = Math.random() * 4 + 4; // 4s - 8s
+        const delay = Math.random() * 2;
+
+        heart.style.left = `${leftPos}%`;
+        heart.style.fontSize = `${size}rem`;
+        heart.style.animationDuration = `${duration}s`;
+        heart.style.animationDelay = `${delay}s`;
+
+        loveContainer.appendChild(heart);
+
+        // Hapus elemen setelah selesai animasi
+        setTimeout(() => {
+          heart.remove();
+        }, (duration + delay) * 1000);
+      }
+
+      // Buat partikel love secara terus-menerus
+      setInterval(createHeartParticle, 350);
+
+      // Submit Handling & Redirect ke main.html
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        sweetMessage.style.display = "block";
+        sweetMessage.innerHTML = "Yeay! Selamat Kamu Berhasil masuk 🥰<br>Tunggu sebentar ya sayang... ✨";
+
+        // Berpindah ke halaman main.html setelah 1.5 detik
+        setTimeout(() => {
+          window.location.href = "main.html";
+        }, 1500);
+      });
+    });
+  </script>
+
+</body>
+</html>

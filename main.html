@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Girlfriend's Day, Sayang! 💕</title>
+  <style>
+    /* Reset & Custom Font */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* BACKGROUND IMAGE DENGAN SOFT OVERLAY REDUP & DINAMIS */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      /* Background Image HD + Gradient Overlay Redup Halus */
+      background: linear-gradient(
+          135deg,
+          rgba(255, 154, 162, 0.55),
+          rgba(255, 183, 178, 0.45),
+          rgba(181, 234, 215, 0.45)
+        ),
+        url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=1600&auto=format&fit=crop');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      overflow-x: hidden;
+      padding: 40px 20px 50px 20px;
+      position: relative;
+    }
+
+    /* PARTIKEL & ANIMASI LUCU DI BELAKANG LAYAR */
+    .rain-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart-fall {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.85);
+      filter: drop-shadow(0 2px 8px rgba(255, 107, 129, 0.4));
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg) scale(0.8); opacity: 1; }
+      50% { transform: translateY(50vh) rotate(180deg) scale(1.1); }
+      100% { transform: translateY(105vh) rotate(360deg) scale(0.8); opacity: 0; }
+    }
+
+    /* --- NAVBAR UTAMA AESTHETIC & DINAMIS --- */
+    .navbar {
+      display: none;
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50px;
+      padding: 8px 18px;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 35px rgba(255, 107, 129, 0.25);
+      max-width: 95%;
+      overflow-x: auto;
+      animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-item {
+      text-decoration: none;
+      color: #ff5271;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 16px;
+      border-radius: 30px;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      background: linear-gradient(45deg, #ff6b81, #2ed573);
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 18px rgba(255, 107, 129, 0.35);
+    }
+
+    .nav-item:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* MUSIC WIDGET FLOATING HD */
+    .music-widget {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(15px);
+      padding: 8px 16px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      border: 2px solid #ffffff;
+      transition: transform 0.3s ease;
+    }
+
+    .music-widget:hover {
+      transform: scale(1.04);
+    }
+
+    .music-btn {
+      background: linear-gradient(45deg, #ff6b81, #ff8b94);
+      color: white;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(255, 107, 129, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .music-btn:hover {
+      transform: rotate(15deg) scale(1.1);
+    }
+
+    .music-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #444;
+    }
+
+    /* --- CARD STYLING INTERAKTIF & DINAMIS --- */
+    .main-card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 4px solid rgba(255, 255, 255, 0.95);
+      border-radius: 35px;
+      padding: 45px 32px;
+      max-width: 650px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(255, 107, 129, 0.28);
+      text-align: center;
+      animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      margin-top: 30px;
+      margin-bottom: 30px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .main-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 70px rgba(255, 107, 129, 0.35);
+    }
+
+    .title {
+      font-size: 2rem;
+      color: #ff4757;
+      margin-bottom: 10px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 10px rgba(255, 71, 87, 0.2);
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: #2ed573;
+      font-weight: 800;
+      margin-bottom: 25px;
+    }
+
+    .envelope-icon {
+      font-size: 5rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-block;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 8px 15px rgba(255, 107, 129, 0.3));
+    }
+
+    .envelope-icon:hover {
+      transform: scale(1.2) rotate(8deg);
+    }
+
+    .letter-content {
+      display: none;
+      text-align: left;
+      line-height: 1.8;
+      color: #444;
+      font-size: 0.98rem;
+      background: rgba(255, 248, 249, 0.95);
+      padding: 28px;
+      border-radius: 24px;
+      border: 2px dashed #ffaaa5;
+      margin-top: 22px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    /* BUTTON DINAMIS & GLOW EFEK */
+    .btn-action {
+      background: linear-gradient(45deg, #ff6b81, #2ed573);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 107, 129, 0.35);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-action:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(46, 213, 115, 0.45);
+    }
+
+    .btn-action:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-dashboard {
+      display: block;
+      width: 100%;
+      margin-top: 22px;
+      padding: 16px 22px;
+      background: linear-gradient(45deg, #2ed573, #ff6b81);
+      color: white;
+      border: none;
+      font-weight: 900;
+      font-size: 1.1rem;
+      border-radius: 22px;
+      box-shadow: 0 10px 25px rgba(46, 213, 115, 0.4);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: pulseBtn 2s infinite alternate;
+    }
+
+    .btn-dashboard:hover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 32px rgba(46, 213, 115, 0.55);
+    }
+
+    /* --- DASHBOARD SECTION --- */
+    .dashboard-section {
+      display: none;
+      position: relative;
+      z-index: 10;
+      max-width: 880px;
+      width: 100%;
+      animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      padding-top: 20px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      color: #ff4757;
+      margin: 45px 0 22px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(15px);
+      padding: 12px 26px;
+      border-radius: 25px;
+      width: fit-content;
+      border: 2px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    /* 1. GALLERY PHOTO GRID (9 FOTO INTERAKTIF) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .gallery-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(15px);
+      border-radius: 26px;
+      padding: 14px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.06);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 18px 38px rgba(255, 107, 129, 0.3);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-card p {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ff5271;
+    }
+
+    /* 2. QUOTES DARI RANGGA */
+    .quotes-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(15px);
+      border-radius: 28px;
+      padding: 35px 28px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .quotes-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .quotes-quote {
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .quotes-author {
+      font-weight: 900;
+      color: #ff4757;
+      font-size: 1rem;
+    }
+
+    .quote-btn {
+      background: linear-gradient(45deg, #2ed573, #1abc9c);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 18px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 18px rgba(46, 213, 115, 0.3);
+    }
+
+    .quote-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 10px 22px rgba(46, 213, 115, 0.45);
+    }
+
+    /* 3. MEMORY TIMELINE (7 FRAME) */
+    .timeline {
+      position: relative;
+      padding: 30px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, #ffaaa5, #ff6b81, #2ed573);
+      transform: translateX(-50%);
+      border-radius: 10px;
+    }
+
+    .timeline-item {
+      margin-bottom: 40px;
+      position: relative;
+      width: 50%;
+      padding: 0 30px;
+    }
+
+    .timeline-item.left { left: 0; text-align: right; }
+    .timeline-item.right { left: 50%; text-align: left; }
+
+    .timeline-box {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(15px);
+      border: 3px solid #ffffff;
+      border-radius: 25px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(255, 139, 148, 0.22);
+      transition: all 0.3s ease;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .timeline-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(255, 139, 148, 0.38);
+      border-color: #ffaaa5;
+    }
+
+    .timeline-date {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #2ed573;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ff5271;
+      margin-bottom: 10px;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .timeline-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid #ffe5e8;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .timeline-img:hover {
+      transform: scale(1.03);
+    }
+
+    .timeline-item::after {
+      content: '💖';
+      position: absolute;
+      top: 20px;
+      font-size: 1.1rem;
+      background: #fff;
+      border: 2px solid #ff6b81;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(0,0,0,0.12);
+      z-index: 2;
+    }
+
+    .timeline-item.left::after { right: -17px; }
+    .timeline-item.right::after { left: -17px; }
+
+    /* 4. GAME TEBAK-TEBAKAN (3 PERTANYAAN) */
+    .game-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(15px);
+      border-radius: 28px;
+      padding: 35px 28px;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .game-step-badge {
+      display: inline-block;
+      background: linear-gradient(45deg, #ffaaa5, #ff6b81);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 5px 18px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(255, 107, 129, 0.3);
+    }
+
+    .game-question {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ff4757;
+      margin-bottom: 22px;
+    }
+
+    .game-options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .option-btn {
+      background: #fff;
+      border: 2px solid #ffaaa5;
+      padding: 14px 20px;
+      border-radius: 18px;
+      font-weight: 700;
+      color: #444;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-size: 0.98rem;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      background: #ffaaa5;
+      color: white;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(255, 170, 165, 0.4);
+    }
+
+    .game-result {
+      margin-top: 22px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      min-height: 42px;
+      padding: 12px;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+    }
+
+    /* REASON BOX */
+    .reason-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 28px;
+      border: 3px solid #fff;
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .reason-btn {
+      background: linear-gradient(45deg, #ff8b94, #2ed573);
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 18px rgba(46, 213, 115, 0.35);
+    }
+
+    .reason-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 10px 24px rgba(46, 213, 115, 0.5);
+    }
+
+    .reason-text {
+      margin-top: 16px;
+      font-weight: 800;
+      color: #ff4757;
+      font-size: 1.1rem;
+      min-height: 32px;
+    }
+
+    /* 5. 5 QUIZ LOVE SPESIAL */
+    .quiz-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(15px);
+      border-radius: 28px;
+      padding: 35px 28px;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .quiz-progress {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #2ed573;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .quiz-question-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ff4757;
+      margin-bottom: 22px;
+    }
+
+    .quiz-btn-option {
+      background: #fff;
+      border: 2px solid #ff8b94;
+      padding: 15px 22px;
+      border-radius: 20px;
+      font-weight: 700;
+      color: #444;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-size: 0.98rem;
+      text-align: left;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .quiz-btn-option:hover {
+      background: #ff8b94;
+      color: #fff;
+      transform: translateX(8px);
+      box-shadow: 0 6px 18px rgba(255, 139, 148, 0.35);
+    }
+
+    .quiz-result-box {
+      display: none;
+      padding: 24px;
+      background: #fff;
+      border-radius: 22px;
+      border: 3px dashed #2ed573;
+    }
+
+    .quiz-result-score {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #2ed573;
+      margin-bottom: 12px;
+    }
+
+    /* 6. FORM MESSAGE BOX DINAMIS (INPUT PLACEHOLDER) */
+    .msg-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(15px);
+      border-radius: 28px;
+      padding: 35px 28px;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #ff4757;
+      margin-bottom: 8px;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid #ffd3b6;
+      border-radius: 18px;
+      font-size: 0.98rem;
+      outline: none;
+      transition: all 0.3s ease;
+      background: #fff;
+      color: #333;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: #ff6b81;
+      box-shadow: 0 0 15px rgba(255, 107, 129, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: #b5b5b5;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      background: linear-gradient(45deg, #25D366, #128C7E);
+      color: white;
+      border: none;
+      padding: 16px 24px;
+      border-radius: 22px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-decoration: none;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(37, 211, 102, 0.55);
+    }
+
+    .btn-wa:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* --- FOOTER MODERN PREMIUM --- */
+    .modern-footer {
+      display: none;
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 880px;
+      margin-top: 60px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      border: 4px solid #ffffff;
+      border-radius: 38px;
+      padding: 40px 28px 28px 28px;
+      box-shadow: 0 20px 50px rgba(255, 107, 129, 0.28);
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #ff4757;
+      margin-bottom: 8px;
+    }
+
+    .footer-desc {
+      font-size: 0.92rem;
+      color: #666;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      color: #ff5271;
+      background: #fff;
+      border: 2px solid #ffe5e8;
+      padding: 9px 20px;
+      border-radius: 22px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .footer-link:hover {
+      background: linear-gradient(45deg, #ff6b81, #2ed573);
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(255, 107, 129, 0.35);
+    }
+
+    .footer-divider {
+      height: 2px;
+      background: linear-gradient(to right, transparent, #ffaaa5, transparent);
+      margin: 22px auto;
+      width: 85%;
+    }
+
+    .footer-copyright {
+      font-size: 0.85rem;
+      color: #777;
+      font-weight: 700;
+    }
+
+    /* Animations Keyframes */
+    @keyframes pulseBtn {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.03); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translate(-50%, -30px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 6px 12px; gap: 5px; }
+      .nav-item { font-size: 0.75rem; padding: 6px 10px; }
+      .timeline::before { left: 20px; }
+      .timeline-item { width: 100%; padding-left: 55px; padding-right: 10px; text-align: left !important; }
+      .timeline-item.right { left: 0; }
+      .timeline-item.left::after, .timeline-item.right::after { left: 3px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR ATAS -->
+  <nav class="navbar" id="navbar">
+    <a href="#surat" class="nav-item">💌 Surat</a>
+    <a href="#gallery" class="nav-item">📸 Gallery</a>
+    <a href="#quotes" class="nav-item">💬 Quotes</a>
+    <a href="#memory" class="nav-item">📖 Memory</a>
+    <a href="#game" class="nav-item">🎮 Game</a>
+    <a href="#quiz" class="nav-item">🎯 Quiz</a>
+    <a href="#message" class="nav-item">💬 Message</a>
+  </nav>
+
+  <!-- Audio Player -->
+  <audio id="bgMusic" loop>
+    <source src="Backstreetboys Shape Of My Heart.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Control Lagu -->
+  <div class="music-widget">
+    <button class="music-btn" id="musicToggleBtn">🎵</button>
+    <span class="music-title">Shape of My Heart</span>
+  </div>
+
+  <!-- Partikel Hati -->
+  <div class="rain-container" id="rainContainer"></div>
+
+  <!-- CARD SURAT UTAMA -->
+  <div class="main-card" id="surat">
+    <h1 class="title">Happy Girlfriend's Day! 🌸✨</h1>
+    <p class="subtitle">Spesial Untuk kamu yang specials!💕</p>
+
+    <div class="envelope-icon" id="envelope">💌</div>
+    <br>
+    <button class="btn-action" id="openBtn">Buka Surat dari Rangga gtggg! 💖</button>
+
+    <div class="letter-content" id="letterContent">
+      <p><strong>Hai Sayang,</strong></p><br>
+      <p>Terima kasih karena sudah hadir di hidupku. Terima kasih atas semua perhatian, kesabaran, tawa, dukungan, dan setiap momen kecil yang selalu berhasil membuat hariku terasa lebih indah. Bersamamu, hal-hal sederhana pun berubah menjadi kenangan yang sangat berarti.</p><br>
+      <p>Website sederhana ini sengaja aku buat khusus untuk kamu. Mungkin tidak semewah hadiah yang lain, tapi setiap halaman, setiap desain, dan setiap detailnya dibuat dengan penuh rasa sayang. Semoga saat kamu membukanya, kamu bisa merasakan betapa berharganya kamu di hatiku.
+
+Terima kasih sudah menjadi rumah yang selalu ingin aku tuju, tempat di mana aku merasa diterima apa adanya.
+
+Semoga kita terus tumbuh bersama, saling mendukung, saling menguatkan, dan menciptakan lebih banyak cerita indah di masa depan. 💚</p><br>
+<br>
+<p>Happy Girlfriend's Day, Sayang.
+I love you, today, tomorrow, and every day after that. 🤍</p>
+<br>
+      <p style="text-align: right;"><strong>Dengan cinta,<br>Rangga ✨</strong></p>
+
+      <button class="btn-dashboard" id="btnDashboard">Ayo Kunjungi Dashboard! 🚀</button>
+    </div>
+  </div>
+
+  <!-- SECTION DASHBOARD SPESIAL -->
+  <div class="dashboard-section" id="dashboardSection">
+
+    <!-- 1. GALERI FOTO (9 FOTO) -->
+    <div class="section-title" id="gallery">📸 favorite memory gallery</div>
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="titik2.jpg" alt="Foto 1" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop'">
+        <p>Senyuman Termanizzz dari si oon 💕</p>
+      </div>
+      <div class="gallery-card">
+        <img src="titik3.jpg" alt="Foto 2" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop'">
+        <p>jangan banyak cemberut napa 🥰</p>
+      </div>
+      <div class="gallery-card">
+        <img src="titik4.jpg" alt="Foto 3" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop'">
+        <p>ini pas lagi bagus moodnyaaa ✨</p>
+      </div>
+      <div class="gallery-card">
+        <img src="titik5.jpg" alt="Foto 4" onerror="this.src='https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500&auto=format&fit=crop'">
+        <p>inii lucuu bgtt sumpah outfit cookies dia gaysss 🌸</p>
+      </div>
+      <div class="gallery-card">
+        <img src="titik6.jpg" alt="Foto 5" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop'">
+        <p>ooo ini Titik & Kembarannya, hai nama ku giva! 🥂</p>
+      </div>
+      <div class="gallery-card">
+        <img src="titik7.jpg" alt="Foto 6" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop'">
+        <p>lumcuuu bangett arghh pas lagi atit gigi nyakk?!! 💚</p>
+      </div>
+      <div class="gallery-card">
+        <img src="titik8.jpg" alt="Foto 7" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop'">
+        <p>Pose Paling Gemes 🥰</p>
+      </div>
+      <div class="gallery-card">
+        <img src="titik9.jpg" alt="Foto 8" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop'">
+        <p>auahhh ini mahhh 💕</p>
+      </div>
+      <div class="gallery-card">
+        <img src="titik10.jpg" alt="Foto 9" onerror="this.src='https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500&auto=format&fit=crop'">
+        <p>Terima Kasih always Ada Untuk akuu✨</p>
+      </div>
+    </div>
+
+    <!-- 2. QUOTES RANGGA -->
+    <div class="section-title" id="quotes">💬 Quotes from me</div>
+    <div class="quotes-card">
+      <div class="quotes-quote" id="quoteDisplay">"Di antara jutaan bintang di langit, cuma senyuman kamu yang bisa menerangi hari-hariku."</div>
+      <div class="quotes-author">— Rangga Spesial Untuk Titik 💕</div>
+      <button class="quote-btn" id="nextQuoteBtn">Lihat Quotes Lainnya ✨</button>
+    </div>
+
+    <!-- 3. MEMORY TIMELINE (7 FRAME) -->
+    <div class="section-title" id="memory">📖 Our Memories (7 Special Moments)</div>
+    <div class="timeline">
+      
+      <div class="timeline-item left">
+        <div class="timeline-box">
+          <div class="timeline-date">Momen #1 🌸</div>
+          <div class="timeline-title">Awal Pertemuan & perkenalan kita dimulai</div>
+          <div class="timeline-desc">Hari di mana aku pertama kali kenal sama kamu. 2024 tahun dimana aku mencoba mengajak kamu berkomunikasi saat kita ujian di lab 210 di semester 1 kelas 11. awal dimana rasa penasaran aku mulai bergerak, dan hari ini aku berhasil mendapatkan hati nya!</div>
+          <img class="timeline-img" src="kita1.jpg" alt="Momen 1" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop'">
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-box">
+          <div class="timeline-date">Momen #2 💬</div>
+          <div class="timeline-title">Moment langsung dimana kita perpisahan SMK</div>
+          <div class="timeline-desc">Saat itu kelas 12 akhir adalah saat saat moment orang udah mulai pamit dan berpisah, HAHAHA lucu nya kita baru aja mulai di persatukan yak??</div>
+          <img class="timeline-img" src="kita2.jpg" alt="Momen 2" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&auto=format&fit=crop'">
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-box">
+          <div class="timeline-date">Momen #3 ☕</div>
+          <div class="timeline-title">Momen kita foto terakhir saat hujan di sekolah</div>
+          <div class="timeline-desc">ntah kenapa ... melihat gambar ini, aku selalu dejavu saat dimana kita masih 1 seragam putih abu di peger. dengan hujannya. </div>
+          <img class="timeline-img" src="kita3.jpg" alt="Momen 3" onerror="this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500&auto=format&fit=crop'">
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-box">
+          <div class="timeline-date">Momen #4 🥰</div>
+          <div class="timeline-title">Kicau Dateeeeeee</div>
+          <div class="timeline-desc">ini pas kamu lagi latihan dance/tari perpisahan yaa? lucu bgt kamu bisa ngajak gua yg cool ini untuk melakukan hal tersebut</div>
+          <img class="timeline-img" src="kita4.jpg" alt="Momen 4" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop'">
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-box">
+          <div class="timeline-date">Momen #5 🛡️</div>
+          <div class="timeline-title">01 mei 2026</div>
+          <div class="timeline-desc">Moment paling besar di cerita kita! tanggal dimana aku mengungkapkan kata itu .. I have Crush On You! titik!!. hari dimana aku benar benar nyaman dengan kamuuu, selama hubungan pdkt kita 1 bulan full selama di sekolah itu</div>
+          <img class="timeline-img" src="kita5.jpg" alt="Momen 5" onerror="this.src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=500&auto=format&fit=crop'">
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-box">
+          <div class="timeline-date">Momen #6 💕</div>
+          <div class="timeline-title">Pengambilan Ijazah</div>
+          <div class="timeline-desc">Hari itu kamu mengambil ijazah kamu sebelum pulang ke kuansing, aku dengan baju seragam suzuki ku. saat dimana masa persiapan perkuliahan kita akan siap di mulai! #umri26 #teknikinformatika26 #akuntansi26</div>
+          <img class="timeline-img" src="kita6.jpg" alt="Momen 6" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500&auto=format&fit=crop'">
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-box">
+          <div class="timeline-date">Momen #7 🥂✨</div>
+          <div class="timeline-title">MAKE UP DATEEEEEEEEEE</div>
+          <div class="timeline-desc">KAGA TAU LAGI AH AKUU SAYANGG ... LUCU BANGETT KITA YANG INII!! APALAGI KATA ORANG NYAK??<!DOCTYPE html></div>
+          <img class="timeline-img" src="kita7.jpg" alt="Momen 7" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop'">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4. MINI GAME TEBAK-TEBAKAN -->
+    <div class="section-title" id="game">🎮 Guessing Mini-Game (3 Guesses)</div>
+    <div class="game-card">
+      <div class="game-step-badge" id="gameStepBadge">Ronde 1 dari 3</div>
+      <div class="game-question" id="gameQuestion">1. Siapa orang paling manis yang selalu bikin Rangga kangen tiap detik? 🤔</div>
+      <div class="game-options" id="gameOptions">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="game-result" id="gameResult"></div>
+    </div>
+
+    <!-- REASON BOX -->
+    <div class="reason-card">
+      <h3 style="color: #2ed573; margin-bottom: 8px;">Kenapa Aku Sayang Kamu? 💖</h3>
+      <p style="font-size: 0.88rem; color: #666;">Klik tombol di bawah untuk lihat alasannya:</p>
+      <button class="reason-btn" id="nextReasonBtn">Klik Disini ✨</button>
+      <div class="reason-text" id="reasonText">Kamu selalu bisa bikin aku tersenyum! 🥰</div>
+    </div>
+
+    <!-- 5. 5 QUIZ LOVE SPESIAL -->
+    <div class="section-title" id="quiz">🎯 Quiz Seberapa Paham Rangga & Titik</div>
+    <div class="quiz-card">
+      <div id="quizContent">
+        <div class="quiz-progress" id="quizProgress">Pertanyaan 1 dari 5</div>
+        <div class="quiz-question-text" id="quizQuestionText">Loading quiz...</div>
+        <div id="quizOptionsContainer"></div>
+      </div>
+
+      <div class="quiz-result-box" id="quizResultBox">
+        <div class="quiz-result-score" id="quizScoreText">Skor Kamu: 100% 💖</div>
+        <p id="quizDescText" style="color: #555; font-size: 0.95rem; line-height: 1.6;"></p>
+        <button class="reason-btn" onclick="resetQuiz()" style="margin-top: 15px;">Ulangi Quiz 🔄</button>
+      </div>
+    </div>
+
+    <!-- 6. MESSAGE BOX WA (PLACEHOLDER SAMAR) -->
+    <div class="section-title" id="message">💬 Message Box Untuk Rangga</div>
+    <div class="msg-card">
+      <p style="font-size: 0.9rem; color: #666; margin-bottom: 22px; text-align: center;">Tulis pesan kamu di sini, lalu tekan tombol kirim untuk langsung meneruskannya ke WhatsApp Rangga! 🥰</p>
+      
+      <div class="form-group">
+        <label>Dari:</label>
+        <input type="text" id="senderName" class="form-input" placeholder="Nama kamu">
+      </div>
+
+      <div class="form-group">
+        <label>Pesan Spesial:</label>
+        <textarea id="senderMessage" rows="4" class="form-textarea" placeholder="Isi Pesan"></textarea>
+      </div>
+
+      <button class="btn-wa" id="sendWaBtn">
+        <!-- Logo WhatsApp SVG -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        ❤️ Kirim ke WhatsApp Rangga
+      </button>
+    </div>
+
+    <!-- FOOTER MODERN & TERAMPIL -->
+    <footer class="modern-footer" id="modernFooter">
+      <div class="footer-brand">Titik & Rangga 💕</div>
+      <p class="footer-desc">Special Website Dedicated for Girlfriend's Day.<br>Terima kasih sudah menjadi bagian terindah dalam hidupku!</p>
+      
+      <div class="footer-links">
+        <a href="#surat" class="footer-link">💌 Surat</a>
+        <a href="#gallery" class="footer-link">📸 Gallery</a>
+        <a href="#quotes" class="footer-link">💬 Quotes</a>
+        <a href="#memory" class="footer-link">📖 Memory</a>
+        <a href="#game" class="footer-link">🎮 Game</a>
+        <a href="#quiz" class="footer-link">🎯 Quiz</a>
+        <a href="#message" class="footer-link">💬 Message</a>
+      </div>
+
+      <div class="footer-divider"></div>
+      <div class="footer-copyright">Crafted with Lots of Love ❤️ by Rangga for Titik Kusmawati ✨</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // System Pemutar Musik
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    let isPlaying = false;
+
+    function playAudio() {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicToggleBtn.innerHTML = '⏸️';
+      }).catch(err => console.log(err));
+    }
+
+    function toggleAudio() {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicToggleBtn.innerHTML = '🎵';
+        isPlaying = false;
+      } else {
+        playAudio();
+      }
+    }
+
+    musicToggleBtn.addEventListener('click', toggleAudio);
+
+    // Buka Surat
+    const openBtn = document.getElementById('openBtn');
+    const envelope = document.getElementById('envelope');
+    const letterContent = document.getElementById('letterContent');
+    const navbar = document.getElementById('navbar');
+    const modernFooter = document.getElementById('modernFooter');
+
+    function openLetter() {
+      envelope.innerHTML = '📬';
+      letterContent.style.display = 'block';
+      openBtn.style.display = 'none';
+      navbar.style.display = 'flex';
+      playAudio();
+    }
+
+    openBtn.addEventListener('click', openLetter);
+    envelope.addEventListener('click', openLetter);
+
+    // Dashboard Scroll
+    const btnDashboard = document.getElementById('btnDashboard');
+    const dashboardSection = document.getElementById('dashboardSection');
+
+    btnDashboard.addEventListener('click', () => {
+      dashboardSection.style.display = 'block';
+      modernFooter.style.display = 'block';
+      dashboardSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // QUOTES SYSTEM
+    const ranggaQuotes = [
+      "\"Di antara jutaan bintang di langit, cuma senyuman kamu yang bisa menerangi hari-hariku.\" ✨",
+      "\"Terima kasih sudah menjadi rumah terbaik tempat aku pulang dan bercerita.\" 🏡💖",
+      "\"Dunia boleh berisik, tapi pas sama kamu semuanya berasa tenang banget.\" 🌸",
+      "\"Nggak perlu sempurna untuk jadi yang terbaik, karena kamu apa adanya aja udah cukup buat aku.\" 💕",
+      "\"Tetap sama aku terus ya, mari buat kenangan manis lebih banyak lagi!\" 🥂🥰"
+    ];
+    let quoteIdx = 0;
+    const quoteDisplay = document.getElementById('quoteDisplay');
+    const nextQuoteBtn = document.getElementById('nextQuoteBtn');
+
+    nextQuoteBtn.addEventListener('click', () => {
+      quoteIdx = (quoteIdx + 1) % ranggaQuotes.length;
+      quoteDisplay.innerText = ranggaQuotes[quoteIdx];
+    });
+
+    // MINI GAME TEBAK-TEBAKAN (3 RONDE)
+    const gameQuestionsData = [
+      {
+        badge: "Ronde 1 dari 3",
+        q: "1. Siapa orang paling manis yang selalu bikin Rangga kangen tiap detik? 🤔",
+        options: [
+          { text: "A. Kucing Tetangga 🐱", isCorrect: false, msg: "Hahaha bukan dong! Masa kucing tetangga 😜" },
+          { text: "B. Titik Kusmawati 🥰", isCorrect: true, msg: "Yayy Bener Banget! Kamu dong Titik Kusmawati 💖🥰" },
+          { text: "C. Kang Bakso Depan Komplek 🍜", isCorrect: false, msg: "Teteeett! Salah bgt dong wkwk 🙈" }
+        ]
+      },
+      {
+        badge: "Ronde 2 dari 3",
+        q: "2. Apa makanan/minuman yang paling pas dinikmati kalau lagi bareng kamu? 🍦",
+        options: [
+          { text: "A. Apapun makanannya, asal makannya bareng kamu jadi enak! 💕", isCorrect: true, msg: "Betul 100%! Makannya bareng kamu sih paling nikmat 🥰" },
+          { text: "B. Minyak Kayu Putih 🍾", isCorrect: false, msg: "Aduh sakit perut dong ntar 😭" },
+          { text: "C. Rumput Tetangga 🌿", isCorrect: false, msg: "Masa makan rumput sih hiks 🙈" }
+        ]
+      },
+      {
+        badge: "Ronde 3 dari 3",
+        q: "3. Menurut kamu, seberapa besar rasa sayang Rangga ke Titik? 🚀",
+        options: [
+          { text: "A. Seluas samudera & setinggi angkasa tak terhingga! 💖", isCorrect: true, msg: "BINGO! Nggak ada batasnya sama sekali! ✨🥰" },
+          { text: "B. Sebesar biji wijen 🙈", isCorrect: false, msg: "Ngawur bgt! Banyak banget tauuu 😜" },
+          { text: "C. Cuma seiprit wkwk 😜", isCorrect: false, msg: "Salah besar donggg! Hahaha 😂" }
+        ]
+      }
+    ];
+
+    let currentGameIdx = 0;
+
+    function renderGameQuestion() {
+      const qData = gameQuestionsData[currentGameIdx];
+      document.getElementById('gameStepBadge').innerText = qData.badge;
+      document.getElementById('gameQuestion').innerText = qData.q;
+      
+      const optionsContainer = document.getElementById('gameOptions');
+      optionsContainer.innerHTML = '';
+
+      qData.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerText = opt.text;
+        btn.onclick = () => handleGameChoice(opt.isCorrect, opt.msg);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleGameChoice(isCorrect, msg) {
+      const gameResult = document.getElementById('gameResult');
+      gameResult.innerText = msg;
+      
+      if(isCorrect) {
+        gameResult.style.color = '#2ed573';
+        gameResult.style.background = '#e8faea';
+        setTimeout(() => {
+          currentGameIdx = (currentGameIdx + 1) % gameQuestionsData.length;
+          gameResult.innerText = '';
+          renderGameQuestion();
+        }, 1800);
+      } else {
+        gameResult.style.color = '#ff4757';
+        gameResult.style.background = '#ffe5e8';
+      }
+    }
+
+    renderGameQuestion();
+
+    // Reasons Interaction
+    const reasons = [
+      "Kamu selalu sabar menghadapi aku 🥰",
+      "Senyuman kamu selalu bikin hariku makin cerah ✨",
+      "Kamu adalah pendengar terbaik buat semua ceritaku 💚",
+      "Cara kamu perhatian itu selalu berhasil bikin aku luluh 💕",
+      "Terima kasih sudah memilih untuk terus jalan bareng aku! 🌸"
+    ];
+    let reasonIndex = 0;
+    const reasonText = document.getElementById('reasonText');
+    const nextReasonBtn = document.getElementById('nextReasonBtn');
+
+    nextReasonBtn.addEventListener('click', () => {
+      reasonIndex = (reasonIndex + 1) % reasons.length;
+      reasonText.innerText = reasons[reasonIndex];
+    });
+
+    // 5 QUIZ LOVE SYSTEM
+    const quizData = [
+      {
+        q: "1. Kalau Rangga lagi tiba-tiba serba salah atau dikit-dikit bingung, pertanda apa itu?",
+        options: [
+          { text: "Lagi kangen berat sama Titik tapi gengsi 🙈", score: 1 },
+          { text: "Lagi ngantuk banget pengen tidur 😴", score: 0 },
+          { text: "Kehabisan ide bahan obrolan 😅", score: 0 }
+        ]
+      },
+      {
+        q: "2. Apa mood booster paling ampuh buat Rangga kalau lagi capek seharian?",
+        options: [
+          { text: "Dapat chat manis & pap senyum dari Titik 🥰", score: 1 },
+          { text: "Minum kopi 1 galon ☕", score: 0 },
+          { text: "Main game seharian tanpa henti 🎮", score: 0 }
+        ]
+      },
+      {
+        q: "3. Kalau Titik lagi merajuk/pouty, jurus pertama yang bakal Rangga lakuin adalah...",
+        options: [
+          { text: "Bujuk pake makanan enak + dengerin uneg-unegnya 💕", score: 1 },
+          { text: "Ikut-ikutan pura-pura merajuk biar lucu 😜", score: 0 },
+          { text: "Mengheningkan cipta 10 menit 🤫", score: 0 }
+        ]
+      },
+      {
+        q: "4. Seberapa besar kadar kangen Rangga ke Titik tiap harinya?",
+        options: [
+          { text: "1000% Melampaui batas kemampuan kalkulator! 🚀💖", score: 1 },
+          { text: "Biasa aja sih (bohong banget wkwk) 😜", score: 0 },
+          { text: "Sedikit aja pas lagi ga ada kerjaan 😂", score: 0 }
+        ]
+      },
+      {
+        q: "5. Apa cita-cita paling penting Rangga dalam hubungan kita?",
+        options: [
+          { text: "Selalu bikin Titik bahagia & terus tumbuh bareng sampai tua 🥂✨", score: 1 },
+          { text: "Menang kompetisi makan kerupuk 🥇", score: 0 },
+          { text: "Punya koleksi kucing 100 ekor 🐱", score: 0 }
+        ]
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+
+    function renderQuiz() {
+      const q = quizData[currentQuizIdx];
+      document.getElementById('quizProgress').innerText = `Pertanyaan ${currentQuizIdx + 1} dari ${quizData.length}`;
+      document.getElementById('quizQuestionText').innerText = q.q;
+
+      const container = document.getElementById('quizOptionsContainer');
+      container.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-btn-option';
+        btn.innerText = opt.text;
+        btn.onclick = () => {
+          quizScore += opt.score;
+          currentQuizIdx++;
+          if(currentQuizIdx < quizData.length) {
+            renderQuiz();
+          } else {
+            showQuizResult();
+          }
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function showQuizResult() {
+      document.getElementById('quizContent').style.display = 'none';
+      const resultBox = document.getElementById('quizResultBox');
+      resultBox.style.display = 'block';
+
+      const percentage = (quizScore / quizData.length) * 100;
+      document.getElementById('quizScoreText').innerText = `Skor Keharmonisan: ${percentage}% 💖`;
+
+      if(percentage >= 80) {
+        document.getElementById('quizDescText').innerText = "WAAAH KAN! Kamu emang paling ngerti dan peka banget sama Rangga! Kamu emang sosok pacar idaman yang nggak ada tandingannya! 🥰✨";
+      } else {
+        document.getElementById('quizDescText').innerText = "Hmm ada yang salah jawab nih wkwk! Tapi tenang aja, Rangga bakal tetap sayang kamu 10000%! Yuk coba ulangi lagi! 😜💕";
+      }
+    }
+
+    function resetQuiz() {
+      currentQuizIdx = 0;
+      quizScore = 0;
+      document.getElementById('quizContent').style.display = 'block';
+      document.getElementById('quizResultBox').style.display = 'none';
+      renderQuiz();
+    }
+
+    renderQuiz();
+
+    // MESSAGE BOX TO WHATSAPP (NOMOR HP RANGGA 6283151423995)
+    const sendWaBtn = document.getElementById('sendWaBtn');
+
+    sendWaBtn.addEventListener('click', () => {
+      const name = document.getElementById('senderName').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      const noWhatsApp = "6283151423995"; 
+
+      if(!name || !message) {
+        alert("Isi dulu nama dan pesannya yaa sayang! 💕");
+        return;
+      }
+
+      // Format Pesan WA
+      const textWA = `Halo Rangga! 🌸%0A%0ANama: ${encodeURIComponent(name)}%0A%0APesan:%0A"${encodeURIComponent(message)}"`;
+
+      // Redirect WA
+      const url = `https://wa.me/${noWhatsApp}?text=${textWA}`;
+      window.open(url, '_blank');
+    });
+
+    // Rain Animation
+    const rainContainer = document.getElementById('rainContainer');
+    const heartIcons = ['💖', '💕', '🌸', '✨', '💗', '⭐'];
+
+    function createFallingHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-fall');
+      heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+      
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 3 + 3.5 + 's';
+      heart.style.fontSize = Math.random() * 1 + 1 + 'rem';
+
+      rainContainer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6500);
+    }
+
+    setInterval(createFallingHeart, 280);
+  </script>
+
+</body>
+</html>
